@@ -19,11 +19,11 @@ BLOCK = '''<!-- shared-effort-registry begin -->
 
 For multi-session engineering efforts, continuing prior work, and handoff
 requests, use the shared Effort registry.
-Read `the Effort agent protocol (effort protocol)` and
+Read the output of `effort protocol` and
 run `effort resume <id>` before implementation.
-Without an ID, try `effort resume --workspace "$PWD"` using that absolute
-executable; if there is no unique binding, inspect `effort status` and resolve
-the effort explicitly. Create a record for new sustained work from the user's
+Without an ID, try `effort resume --workspace "$PWD"` first.
+If there is no unique binding, inspect `effort status` and resolve the effort
+explicitly. Create a record for new sustained work from the user's
 request; routine small questions and edits do not need one.
 Maintain checkpoints after meaningful progress or decisions, and run `effort
 handoff` when asked to switch agents. Populate records yourself from the work;

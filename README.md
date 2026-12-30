@@ -56,12 +56,12 @@ Effort reads local Codex session logs for quota information. For live usage upda
 
 ## Use it on your own projects
 
-- **Shell** — Put the checkout on your PATH permanently or run `python3 install.py` to create a launcher under the Effort home’s `bin` directory. Keep the source checkout in place.
+- **Shell** — Put the checkout on your PATH permanently or run `python3 install.py` to create a launcher under the Effort home’s `bin` directory. Add that directory to your PATH and keep the source checkout in place.
 - **Agents** — Run `effort protocol` for the [workflow and examples](docs/AGENT_PROTOCOL.md). To inspect optional changes to Claude and Codex instructions, run `python3 install.py --global-instructions --dry-run`. Installing the CLI alone leaves those instructions untouched.
 - **Collaboration** — Track [questions and groups](docs/ASKS_AND_GROUPS.md), record reviews, or start a room with `effort room`. These coordinate sessions that share a registry.
 - **Forgejo** — To import pull request links from your own HTTPS forge, set `EFFORT_FORGE_HOST` to the exact host, including its port if present. GitHub links work without configuration.
 - **Storage** — The default home is `~/.local/share/effort`. To change it, create a dedicated directory, export its absolute path as `EFFORT_HOME` and use the same value in every client. Effort stops if a configured directory disappears. Use `effort backup` to make a consistent SQLite copy. Treat the entire state directory and backups as private.
-- **Platform support** — Keychain storage, launchd, and opening desktop sessions use macOS integrations. The Android and iOS companion sources are in `android/` and `ios/`. Building a mobile app requires its platform SDK and your own signing setup. Cache cleanup can integrate with a separate agent-storage installation.
+- **Platform support** — Keychain storage, launchd, and opening desktop sessions use macOS integrations. The Android and iOS companion sources are in `android/` and `ios/`. Use `cd android && ./gradlew :app:assembleDebug` with Android SDK 37. For iOS, run `xcodegen generate` in `ios/` and open `Effort.xcodeproj` in Xcode. Select your own signing team for device builds. Cache cleanup can integrate with a separate agent-storage installation.
 
 ## Project labels
 
