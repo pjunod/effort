@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+
+.DS_Store
+.env
+.venv/
+*.pem
+*.key
+*.token
+*.p12
+*.jks
+*.keystore
+*.sqlite3*
+local.properties
