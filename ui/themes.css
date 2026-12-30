@@ -1,0 +1,41 @@
+/* Color schemes. Each scheme defines dark and light; status colors differ in lightness as well as hue. */
+:root, :root[data-scheme="nocturne"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#0B0D12; --surface:#12151C; --surface-2:#191D27; --border:#262B38; --border-soft:#1C202A; --border-strong:#3A4152;
+  --text:#E7E9EF; --text-2:#AAB0BE; --text-3:#858DA1;
+  --accent:#8B8CF8; --accent-strong:#A9AAFF; --accent-bg:#1A1B36; --accent-border:#2E3063; --on-accent:#0B0D12;
+  --active:#6CB8FF; --active-bg:#0F2338; --handoff:#F2B65A; --handoff-bg:#2B2111;
+  --attn:#FF7D88; --attn-bg:#2C1418; --attn-border:#4A2229; --done:#9AA2B4; --done-bg:#1D212B;
+  --sel-bg:#171A2C; --shadow:0 20px 60px rgba(0,0,0,.5); --backdrop:rgba(5,6,10,.72);
+  --p1:#8B8CF8; --p2:#4FC1D9; --p3:#E58FD0; --p4:#F2B65A; --p5:#6CB8FF; --p6:#FF9E7A; --p7:#B9A3FF; --p8:#7FD0C2;
+}
+:root[data-scheme="nocturne"][data-theme="light"] {
+  color-scheme: light;
+  --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F1F3F6; --border:#E2E5EB; --border-soft:#EDEFF3; --border-strong:#C9CED8;
+  --text:#10131A; --text-2:#4A5163; --text-3:#646C80;
+  --accent:#5856D6; --accent-strong:#4846C2; --accent-bg:#EFEFFD; --accent-border:#D9D9FA; --on-accent:#FFFFFF;
+  --active:#0A63BC; --active-bg:#E5F0FC; --handoff:#965500; --handoff-bg:#FCEFD9;
+  --attn:#C42B39; --attn-bg:#FCE8EA; --attn-border:#F6CDD2; --done:#596174; --done-bg:#EEF0F4;
+  --sel-bg:#F3F3FE; --shadow:0 20px 60px rgba(20,24,40,.18); --backdrop:rgba(16,19,26,.4);
+  --p1:#5856D6; --p2:#0E8FA8; --p3:#B8459F; --p4:#B86E00; --p5:#0A63BC; --p6:#C2522D; --p7:#7A5BD6; --p8:#16857A;
+}
+:root[data-scheme="ember"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#111013; --surface:#19181C; --surface-2:#211F25; --border:#2F2C34; --border-soft:#232127; --border-strong:#433F48;
+  --text:#EDEAE6; --text-2:#B3ADA6; --text-3:#8E877F;
+  --accent:#FF8A4C; --accent-strong:#FFA77A; --accent-bg:#2A1A12; --accent-border:#4D2E1E; --on-accent:#1A0E06;
+  --active:#5EB0FF; --active-bg:#10223A; --handoff:#E7B95C; --handoff-bg:#2A2212;
+  --attn:#FF6F91; --attn-bg:#2E1420; --attn-border:#4D2233; --done:#A29C94; --done-bg:#222026;
+  --sel-bg:#241A15; --shadow:0 20px 60px rgba(0,0,0,.5); --backdrop:rgba(8,6,5,.72);
+  --p1:#FF8A4C; --p2:#4FC1D9; --p3:#C99BFF; --p4:#E7B95C; --p5:#5EB0FF; --p6:#FF6F91; --p7:#E58FD0; --p8:#7FD0C2;
+}
+:root[data-scheme="ember"][data-theme="light"] {
+  color-scheme: light;
+  --bg:#FAF8F6; --surface:#FFFFFF; --surface-2:#F4F1EE; --border:#E7E2DC; --border-soft:#F0ECE8; --border-strong:#D3CCC4;
+  --text:#1A1714; --text-2:#57504A; --text-3:#6F675F;
+  --accent:#D2521C; --accent-strong:#B04315; --accent-bg:#FDF0E9; --accent-border:#F6D6C6; --on-accent:#FFFFFF;
+  --active:#0B63BD; --active-bg:#E6F0FC; --handoff:#8F5A00; --handoff-bg:#FBF0DA;
+  --attn:#C02656; --attn-bg:#FCE7EE; --attn-border:#F4C9D7; --done:#5F5952; --done-bg:#F0EDEA;
+  --sel-bg:#FDF2EC; --shadow:0 20px 60px rgba(40,24,16,.16); --backdrop:rgba(26,23,20,.4);
+  --p1:#D2521C; --p2:#0E8FA8; --p3:#8A4FD6; --p4:#B86E00; --p5:#0B63BD; --p6:#C02656; --p7:#B8459F; --p8:#16857A;
+}

@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.Effort" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#5856D6</item>
+    </style>
+</resources>
