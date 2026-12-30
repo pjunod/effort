@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-scheme="nocturne">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Effort registry</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/themes.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/launch.js" defer></script>
+  <script src="/view.js" defer></script>
+  <script src="/progress.js" defer></script>
+  <script src="/classification.js" defer></script>
+  <script src="/portfolio.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/rooms.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#effort-list">Skip to efforts</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Effort home"><span class="brand-mark" aria-hidden="true">e</span>effort</a>
+    <nav class="segmented" id="view-switch" aria-label="View">
+      <button type="button" data-view="list" aria-pressed="true">List</button>
+      <button type="button" data-view="board" aria-pressed="false">Board</button>
+      <button type="button" data-view="sessions" aria-pressed="false">Sessions</button>
+      <button type="button" data-view="messages" aria-pressed="false">Messages</button>
+      <button type="button" data-view="rooms" aria-pressed="false">Rooms<span class="badge" id="rooms-count" hidden></span></button>
+      <button type="button" data-view="asks" aria-pressed="false">Asks<span class="badge blocking" id="asks-count" hidden></span></button>
+      <button type="button" data-view="groups" aria-pressed="false">Groups</button>
+      <button type="button" data-view="attention" aria-pressed="false">Attention</button>
+      <button type="button" data-view="portfolio" aria-pressed="false">Portfolio</button>
+      <button type="button" data-view="classification" aria-pressed="false">Review classifications<span class="badge" id="classification-count" hidden></span></button>
+    </nav>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input id="search" type="search" placeholder="Search titles, IDs, PRs, next actions…" aria-label="Search efforts" autocomplete="off"><kbd>/</kbd></label>
+    <div class="topbar-right">
+      <span class="sync" role="status"><span class="connection-dot" id="connection-dot"></span><span id="sync-label">Connecting…</span></span>
+      <div class="segmented scheme-switch" id="scheme-switch" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="nocturne" aria-pressed="true"><span class="swatch nocturne" aria-hidden="true"></span>Nocturne</button>
+        <button type="button" data-scheme="ember" aria-pressed="false"><span class="swatch ember" aria-hidden="true"></span>Ember</button>
+      </div>
+      <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch to light mode" title="Toggle light / dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button>
+      <button type="button" class="icon-button" id="refresh" aria-label="Refresh registry" title="Refresh registry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 4v7h-7"></path></svg></button>
+      <button type="button" class="button" id="open-quota">Quota</button>
+      <button type="button" class="button" id="open-settings" title="Instructions, paths, secrets and network access" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>Settings</button>
+      <span class="role-tag" id="role-tag" hidden></span>
+      <button type="button" class="button" id="open-prs">PR audit</button>
+      <button type="button" class="button primary" id="new-effort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New effort</button>
+    </div>
+  </header>
+
+  <div class="filterbar">
+    <nav id="status-nav" class="chips" aria-label="Filter by status"></nav>
+    <span class="filter-sep" aria-hidden="true"></span>
+    <button type="button" class="button select-toggle" id="select-toggle" aria-pressed="false" title="Select several efforts (x)">Select</button>
+    <label class="select"><span>Group</span><select id="group-by" aria-label="Group efforts"><option value="project">Project</option><option value="origin">Original effort</option><option value="group">Effort group</option><option value="parent">Parent effort</option><option value="none">None</option></select></label>
+    <button type="button" class="button filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filter-controls">Filters</button>
+    <div class="filter-controls" id="filter-controls">
+    <label class="select"><span>Project</span><select id="project-filter" aria-label="Filter by project"><option value="">All</option></select></label>
+    <label class="select"><span>Subsystem</span><select id="subsystem-filter" aria-label="Filter by subsystem"></select></label>
+    <label class="select"><span>Work type</span><select id="work-type-filter" aria-label="Filter by work type"></select></label>
+    <label class="classification-check"><input type="checkbox" id="secondary-filter"> Include secondary areas</label>
+    <label class="select"><span>Agent</span><select id="provider-filter" aria-label="Filter by agent"><option value="">Any</option><option value="codex">GPT / Codex</option><option value="claude">Claude</option><option value="unknown">Unknown</option></select></label>
+    <label class="select"><span>Session</span><select id="activity-filter" aria-label="Filter by session activity"><option value="">Any</option><option value="running">Active turn</option><option value="idle">Idle / complete</option><option value="unknown">Unknown</option></select></label>
+    <label class="select"><span>Sort</span><select id="sort" aria-label="Sort efforts"><option value="updated">Recent activity</option><option value="attention">Needs attention first</option><option value="provider">Agent</option><option value="title">Title A–Z</option></select></label>
+    </div>
+    <span class="result-count" id="result-count">—</span>
+  </div>
+
+  <main class="workspace">
+    <section class="list-pane" aria-label="Efforts">
+      <div class="selection-bar" id="selection-bar" hidden></div>
+      <div id="effort-list" tabindex="-1"><div class="empty"><span class="spinner"></span><p>Reading your registry…</p></div></div>
+    </section>
+    <aside id="detail" class="detail-pane" tabindex="-1" aria-label="Selected effort"><div class="empty"><h2>Select an effort</h2><p>Its next action, criteria, blockers and history appear here.</p></div></aside>
+  </main>
+
+  <dialog id="quota-dialog" aria-labelledby="quota-title">
+    <div class="dialog-head"><h2 id="quota-title">Account quota</h2><form method="dialog"><button class="button">Close</button></form></div>
+    <div id="quota-content"></div>
+    <div class="dialog-footer"><button class="button" id="quota-refresh">Refresh readings</button></div>
+  </dialog>
+  <dialog id="prompt-dialog"><div class="dialog-head"><div><span class="eyebrow" id="dialog-eyebrow">Continue with any agent</span><h2 id="dialog-title">Resume this effort</h2></div><button class="icon-button" id="dialog-close" aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><p id="dialog-description"></p><label class="launch-workspace" id="launch-workspace-label">Working folder<select id="launch-workspace" aria-label="Working folder"></select></label><div id="launch-classification" hidden></div><div class="launch-agents" id="launch-agents"></div><p class="note" id="launch-note"></p><details class="prompt-preview"><summary>Review instructions</summary><textarea id="prompt-text" readonly aria-label="Agent prompt"></textarea></details><div class="dialog-footer"><span id="launch-kind"></span><button class="text-button" id="copy-prompt">Copy as fallback</button></div></dialog>
+  <dialog id="source-dialog" class="wide"><div class="dialog-head"><div><span class="eyebrow">Preserved source</span><h2 id="source-title">Source document</h2></div><button class="icon-button" id="source-close" aria-label="Close source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><p id="source-path" class="mono source-path"></p><pre id="source-content" tabindex="0"></pre><div class="dialog-footer"><span id="source-limit">Historical context; current owner state controls.</span><button class="button" id="copy-source">Copy path</button></div></dialog>
+  <dialog id="pr-dialog" class="wide"><div class="dialog-head"><div><span class="eyebrow">PR → original effort</span><h2>Open pull request audit</h2></div><button class="icon-button" id="pr-close" aria-label="Close PR audit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><p id="pr-observed" class="note"></p><label class="select"><span>Show</span><select id="pr-filter" aria-label="Filter PR mappings"><option value="">All PRs</option><option value="mapped">Registry matches</option><option value="source-only">Original source · not registered</option><option value="automated">Automated dependency updates</option><option value="ambiguous">Ambiguous</option></select></label><div id="pr-list" class="pr-list"></div></dialog>
+  <dialog id="batch-dialog" class="wide" aria-label="Continue several efforts"></dialog>
+  <dialog id="classification-dialog" class="wide" aria-label="Edit classification"></dialog>
+  <dialog id="edit-dialog" class="wide" aria-labelledby="edit-title"></dialog>
+  <dialog id="children-dialog" class="wide" aria-labelledby="children-title"></dialog>
+  <dialog id="remove-dialog" aria-labelledby="remove-title"></dialog>
+  <dialog id="settings-dialog" class="wide" aria-labelledby="settings-title"></dialog>
+  <section id="pair-screen" class="pair-screen" hidden aria-labelledby="pair-title">
+    <form id="pair-form" class="pair-card">
+      <span class="brand"><span class="brand-mark" aria-hidden="true">e</span>effort</span>
+      <h1 id="pair-title">Pair this device</h1>
+      <p>On the Mac running the registry, open <b>Network &amp; access</b> and choose <b>Pair a device</b>. Enter the 6-digit code it shows.</p>
+      <label class="field">Pairing code<input id="pair-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+      <label class="field">Name for this device<input id="pair-name" maxlength="60" placeholder="e.g. iPad, work laptop" required></label>
+      <p class="form-error" id="pair-error" role="alert"></p>
+      <button class="button primary" type="submit">Pair device</button>
+    </form>
+  </section>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
